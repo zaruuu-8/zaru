@@ -1,5 +1,10 @@
 import { contextBridge, ipcRenderer } from "electron";
 import type {
+  ApplicationDetail,
+  ApplicationStatus,
+  ApplicationView,
+  CareerOverview,
+  NewApplicationInput,
   ApprovalKind,
   MissionSnapshot,
   TodaySnapshot,
@@ -88,6 +93,16 @@ const ipcChannels = {
   studyCreateSubject: "zaru:study:createSubject",
   studyCreateTopic: "zaru:study:createTopic",
   studyOpen: "zaru:study:open",
+  careerOverview: "zaru:career:overview",
+  careerDetail: "zaru:career:detail",
+  careerCreate: "zaru:career:create",
+  careerFromCandidate: "zaru:career:fromCandidate",
+  careerPrepare: "zaru:career:prepare",
+  careerStatus: "zaru:career:status",
+  careerToggleTask: "zaru:career:toggleTask",
+  careerAddTask: "zaru:career:addTask",
+  careerScan: "zaru:career:scan",
+  careerOpen: "zaru:career:open",
   missionDecide: "zaru:mission:decide",
   telegramStatus: "zaru:telegram:status",
   telegramSetToken: "zaru:telegram:setToken",
@@ -262,6 +277,19 @@ const api = {
     createSubject: (name: string): Promise<StudyOverviewView> => ipcRenderer.invoke(ipcChannels.studyCreateSubject, name),
     createTopic: (subject: string, title: string): Promise<string> => ipcRenderer.invoke(ipcChannels.studyCreateTopic, { subject, title }),
     open: (path: string): Promise<void> => ipcRenderer.invoke(ipcChannels.studyOpen, path)
+  },
+  career: {
+    overview: (): Promise<CareerOverview> => ipcRenderer.invoke(ipcChannels.careerOverview),
+    detail: (id: string): Promise<ApplicationDetail> => ipcRenderer.invoke(ipcChannels.careerDetail, id),
+    create: (input: NewApplicationInput): Promise<ApplicationDetail> => ipcRenderer.invoke(ipcChannels.careerCreate, input),
+    fromCandidate: (key: string): Promise<ApplicationDetail> => ipcRenderer.invoke(ipcChannels.careerFromCandidate, key),
+    prepare: (id: string): Promise<ApplicationView> => ipcRenderer.invoke(ipcChannels.careerPrepare, id),
+    setStatus: (id: string, status: ApplicationStatus): Promise<ApplicationDetail> => ipcRenderer.invoke(ipcChannels.careerStatus, { id, status }),
+    toggleTask: (id: string, index: number): Promise<ApplicationDetail> => ipcRenderer.invoke(ipcChannels.careerToggleTask, { id, index }),
+    addTask: (id: string, text: string): Promise<ApplicationDetail> => ipcRenderer.invoke(ipcChannels.careerAddTask, { id, text }),
+    scan: (): Promise<string> => ipcRenderer.invoke(ipcChannels.careerScan),
+    open: (id: string, how: "obsidian" | "system" | "folder", file?: string): Promise<void> =>
+      ipcRenderer.invoke(ipcChannels.careerOpen, file ? { id, how, file } : { id, how })
   },
   mission: {
     snapshot: (): Promise<MissionSnapshot> => ipcRenderer.invoke(ipcChannels.missionSnapshot),
