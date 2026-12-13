@@ -1,0 +1,261 @@
+.today-view {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  height: 100%;
+  overflow: auto;
+  padding: 28px 32px 40px;
+}
+
+.today-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.today-header h1 {
+  margin: 2px 0 4px;
+  font-size: 1.9rem;
+}
+.today-header p {
+  margin: 0;
+}
+.today-date {
+  color: var(--zaru-cyan);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.today-header-actions {
+  display: flex;
+  gap: 8px;
+}
+.today-header-actions .icon-only {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+}
+.today-header-actions .spin {
+  animation: today-spin 0.9s linear infinite;
+}
+@keyframes today-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.today-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.today-wide {
+  grid-column: 1 / -1;
+}
+
+.today-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--zaru-border);
+  border-radius: 14px;
+  background: var(--zaru-surface);
+}
+.today-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.95rem;
+}
+.today-card h2 svg {
+  color: var(--zaru-cyan);
+}
+.today-card p {
+  margin: 0;
+}
+
+.today-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.today-list li {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.today-list.compact li {
+  display: list-item;
+  margin-left: 1.1em;
+  list-style: disc;
+}
+.today-when {
+  color: var(--zaru-text-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.today-list li.ringing .today-when,
+.today-list li.urgent .today-when {
+  color: var(--zaru-warning);
+}
+.today-list li.overdue .today-when {
+  color: #ff7a7a;
+}
+.today-list li.soon .today-when {
+  color: var(--zaru-cyan);
+}
+.today-quiet {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 196, 87, 0.45);
+  border-radius: 999px;
+  color: var(--zaru-warning);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+.today-hint {
+  color: var(--zaru-text-muted);
+  font-size: 0.82rem;
+}
+.today-view .link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--zaru-cyan);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .today-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.today-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.cleanup-groups {
+  display: grid;
+  gap: 6px;
+}
+.cleanup-head {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: left;
+}
+.cleanup-head b {
+  color: var(--zaru-cyan);
+}
+.cleanup-list {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.cleanup-list li {
+  display: grid;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  font-size: 0.86rem;
+}
+.cleanup-list li.comparing {
+  padding: 10px 10px 10px 12px;
+  border: 1px solid var(--zaru-border-active);
+  border-radius: 10px;
+}
+.cleanup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cleanup-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cleanup-compare pre {
+  max-height: 260px;
+  margin: 0;
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid var(--zaru-border);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 0.76rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.compare-label {
+  margin: 0 0 4px;
+  color: var(--zaru-text-muted);
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+.compare-foot {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.compare-foot span {
+  margin-right: auto;
+  font-size: 0.78rem;
+}
+.compare-diff {
+  color: var(--zaru-warning);
+}
+.compare-foot button {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+.cleanup-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cleanup-note .link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.cleanup-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cleanup-actions {
+  display: flex;
+  flex: none;
+  gap: 5px;
+}
+.cleanup-actions button {
+  padding: 3px 9px;
+  font-size: 0.76rem;
+}
+.cleanup-actions button.subtle {
+  opacity: 0.7;
+}
+.today-study-count {
+  font-size: 1.6rem;
+  font-weight: 600;
+}

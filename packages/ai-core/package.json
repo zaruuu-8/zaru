@@ -1,0 +1,13 @@
+{
+  "name": "@zaru/ai-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "dependencies": {
+    "@zaru/artifact-sdk": "workspace:*",
+    "@zaru/shared": "workspace:*",
+    "zod": "^3.24.1"
+  }
+}

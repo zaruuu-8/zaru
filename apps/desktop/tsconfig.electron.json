@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "dist-electron",
+    "rootDir": "electron",
+    "types": ["node", "electron"],
+    "noEmit": false
+  },
+  "include": ["electron"],
+  "references": [
+    { "path": "../../packages/shared" },
+    { "path": "../../packages/artifact-sdk" },
+    { "path": "../../packages/ai-core" },
+    { "path": "../../packages/provider-openai" },
+    { "path": "../../packages/memory" },
+    { "path": "../../packages/tool-sdk" },
+    { "path": "../../packages/computer-control" }
+  ]
+}

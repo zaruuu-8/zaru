@@ -1,0 +1,97 @@
+html.capsule-mode,
+html.capsule-mode body {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+html.capsule-mode body::before {
+  display: none;
+}
+
+html.capsule-mode #root {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 300px;
+  height: 36px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--zaru-border-active);
+  border-radius: 18px;
+  background: rgba(4, 11, 16, 0.92);
+  color: var(--zaru-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.capsule-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--zaru-cyan);
+  box-shadow: 0 0 10px var(--zaru-cyan);
+}
+
+.capsule-title {
+  flex: none;
+}
+
+.capsule-detail {
+  overflow: hidden;
+  color: var(--zaru-text-secondary);
+  text-overflow: ellipsis;
+}
+
+.state-listening .capsule-dot {
+  background: var(--zaru-success);
+  box-shadow: 0 0 10px var(--zaru-success);
+  animation: capsule-pulse 1s ease-in-out infinite;
+}
+
+.state-thinking .capsule-dot,
+.state-working .capsule-dot {
+  animation: capsule-pulse 1.4s ease-in-out infinite;
+}
+
+.state-speaking .capsule-dot {
+  background: var(--zaru-cyan-bright);
+}
+
+.state-waitingForPermission {
+  border-color: var(--zaru-warning);
+}
+
+.state-waitingForPermission .capsule-dot {
+  background: var(--zaru-warning);
+  box-shadow: 0 0 10px var(--zaru-warning);
+}
+
+.state-error .capsule-dot,
+.state-offline .capsule-dot {
+  background: var(--zaru-danger);
+  box-shadow: 0 0 10px var(--zaru-danger);
+}
+
+@keyframes capsule-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capsule-dot {
+    animation: none !important;
+  }
+}

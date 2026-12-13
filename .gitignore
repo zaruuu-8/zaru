@@ -1,0 +1,19 @@
+node_modules
+.pnpm-store
+dist
+dist-electron
+release
+coverage
+.DS_Store
+.env
+.env.*
+*.log
+Zaru Brain
+!.env.example
+*.tsbuildinfo
+test-results
+launcher/*.app
+# Unrelated presentation project kept in this folder
+Europe Within Reach/
+Hungary presentation/
+Hungary presentation.zip

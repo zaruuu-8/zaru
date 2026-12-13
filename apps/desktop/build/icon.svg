@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Zaru app icon: the Zaru mark (orbit, node, Z) on a dark macOS tile (824 px on the 1024 grid). -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1a24"/>
+      <stop offset="1" stop-color="#03080c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#69d9ff" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#69d9ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#glow)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" fill="none" stroke="#69d9ff" stroke-opacity="0.16" stroke-width="3"/>
+  <g opacity="0.55" filter="url(#bloom)" transform="translate(212 212) scale(9.375)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="27" stroke="#69d9ff" stroke-opacity="0.8" stroke-width="2.6" pathLength="100" stroke-dasharray="40 10" stroke-dashoffset="-42.5"/>
+    <circle cx="51.1" cy="12.9" r="3.2" fill="#b9f2ff" stroke="none"/>
+    <path d="M21 21.5h22L21 42.5h22" stroke="#b9f2ff" stroke-width="5.5"/>
+  </g>
+  <g transform="translate(212 212) scale(9.375)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="27" stroke="#69d9ff" stroke-opacity="0.8" stroke-width="2.6" pathLength="100" stroke-dasharray="40 10" stroke-dashoffset="-42.5"/>
+    <circle cx="51.1" cy="12.9" r="3.2" fill="#b9f2ff" stroke="none"/>
+    <path d="M21 21.5h22L21 42.5h22" stroke="#b9f2ff" stroke-width="5.5"/>
+  </g>
+</svg>

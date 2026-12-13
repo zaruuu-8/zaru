@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "module": "ESNext",
+    "outDir": "dist"
+  },
+  "include": ["src", "tests"],
+  "references": [{ "path": "../shared" }, { "path": "../artifact-sdk" }]
+}

@@ -1,0 +1,19 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/shared" },
+    { "path": "packages/artifact-sdk" },
+    { "path": "packages/memory" },
+    { "path": "packages/tool-sdk" },
+    { "path": "packages/ai-core" },
+    { "path": "packages/database" },
+    { "path": "packages/provider-openai" },
+    { "path": "packages/provider-search" },
+    { "path": "packages/computer-control" },
+    { "path": "packages/ui" },
+    { "path": "packages/config" },
+    { "path": "apps/server" },
+    { "path": "apps/desktop/tsconfig.renderer.json" },
+    { "path": "apps/desktop/tsconfig.electron.json" }
+  ]
+}

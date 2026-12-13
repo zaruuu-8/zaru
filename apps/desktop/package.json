@@ -1,0 +1,85 @@
+{
+  "name": "@zaru/desktop",
+  "version": "0.1.0",
+  "description": "Local-first voice and computer assistant for macOS.",
+  "author": "Zaru AI",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main/main.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:electron": "pnpm build && electron .",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "tsc -p tsconfig.renderer.json && vite build && pnpm build:electron",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "node tests/electron-smoke.mjs",
+    "pack:mac": "electron-builder --mac dir --arm64"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.62.14",
+    "@zaru/ai-core": "workspace:*",
+    "@zaru/artifact-sdk": "workspace:*",
+    "@zaru/computer-control": "workspace:*",
+    "@zaru/database": "workspace:*",
+    "@zaru/memory": "workspace:*",
+    "@zaru/provider-openai": "workspace:*",
+    "@zaru/shared": "workspace:*",
+    "@zaru/tool-sdk": "workspace:*",
+    "better-sqlite3": "^11.8.1",
+    "chokidar": "^5.0.0",
+    "framer-motion": "^11.15.0",
+    "lucide-react": "^0.468.0",
+    "mermaid": "^11.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "shiki": "^1.24.4",
+    "yaml": "^2.9.0",
+    "zod": "^3.24.1",
+    "zustand": "^5.0.2"
+  },
+  "build": {
+    "appId": "ai.zaru.desktop",
+    "productName": "Zaru AI",
+    "electronVersion": "33.4.11",
+    "directories": {
+      "output": "release"
+    },
+    "extraResources": [
+      {
+        "from": "native/zaru-vision",
+        "to": "native/zaru-vision"
+      },
+      {
+        "from": "native/tts/tts_server.py",
+        "to": "native/tts/tts_server.py"
+      },
+      {
+        "from": "native/media/zaru_media.swift",
+        "to": "native/media/zaru_media.swift"
+      },
+      {
+        "from": "native/mcp/zaru-mcp.mjs",
+        "to": "native/mcp/zaru-mcp.mjs"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.mac.plist",
+      "entitlementsInherit": "entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Zaru uses the microphone only while listening for an approved voice command.",
+        "NSScreenCaptureUsageDescription": "Zaru uses screen previews for approved, visible computer-assistance plans.",
+        "NSCalendarsUsageDescription": "Zaru reads today's calendar events to create manual daily briefs.",
+        "NSAppleEventsUsageDescription": "Zaru controls approved macOS apps only after showing an action plan."
+      }
+    }
+  }
+}
