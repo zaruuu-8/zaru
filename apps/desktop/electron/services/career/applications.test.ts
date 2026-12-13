@@ -132,7 +132,7 @@ describe("applications", () => {
     expect(dayWords("2027-01-05")).toBe("5 января 2027");
     const html = cvHtml("# Ali <Z>\n\n## Projects\n- **Zaru** — [demo](https://x.dev)");
     expect(html).toContain("<h1>Ali &lt;Z&gt;</h1>");
-    expect(html).toContain('<li><strong>Zaru</strong> — <a href="https://x.dev">demo</a></li>');
+    expect(html).toContain('<li><strong>Zaru</strong> — <a href="https://x.dev">demo</a>\n</li></ul>');
   });
 
   it("prepares: research, CV (md + pdf), letters, checklist with the deadline, status ready", async () => {
@@ -232,5 +232,11 @@ describe("applications", () => {
       research: "### Кратко\nok", deadline: "2027-01-10", position: { title: "Data Intern", org: "Acme" }
     });
     expect(parseResearch("### Кратко\nok\nСРОК: нет").position).toBeUndefined();
+  });
+
+  it("keeps nested CV bullets under their project", () => {
+    const html = cvHtml("## Projects\n- **Zaru AI** — app\n  - Telegram bot\n  - 190 tests\n- **Quorum** — RAG\n\n## Skills\n- TS");
+    expect(html).toContain('<ul>\n<li><strong>Zaru AI</strong> — app\n<ul class="sub">\n<li>Telegram bot</li>\n<li>190 tests</li>\n</ul>\n</li>\n<li><strong>Quorum</strong> — RAG\n</li></ul>');
+    expect(html.match(/<ul/g)?.length).toBe(html.match(/<\/ul>/g)?.length);
   });
 });

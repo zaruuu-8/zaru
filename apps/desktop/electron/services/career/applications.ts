@@ -566,32 +566,47 @@ function inline(text: string): string {
 /** A one-page CV in print HTML (A4), from the CV markdown. */
 export function cvHtml(markdown: string): string {
   const out: string[] = [];
-  let list = false;
-  const close = () => {
-    if (list) out.push("</ul>");
-    list = false;
+  // Open list depth: 0 none, 1 top-level, 2 nested (an indented «- …» under a bullet).
+  let depth = 0;
+  const closeTo = (level: number) => {
+    while (depth > level) {
+      out.push(depth === 2 ? "</ul>" : "</li></ul>");
+      depth -= 1;
+    }
   };
   for (const raw of markdown.split("\n")) {
     const line = raw.trimEnd();
     if (!line.trim()) {
-      close();
+      closeTo(0);
       continue;
     }
     const heading = /^(#{1,3})\s+(.+)$/.exec(line);
-    const bullet = /^\s*[-*•]\s+(.+)$/.exec(line);
+    const bullet = /^(\s*)[-*•]\s+(.+)$/.exec(line);
     if (heading) {
-      close();
+      closeTo(0);
       out.push(`<h${heading[1]!.length}>${inline(heading[2]!)}</h${heading[1]!.length}>`);
     } else if (bullet) {
-      if (!list) out.push("<ul>");
-      list = true;
-      out.push(`<li>${inline(bullet[1]!)}</li>`);
+      const nested = bullet[1]!.replace(/\t/g, "  ").length >= 2 && depth >= 1;
+      if (nested) {
+        if (depth === 1) {
+          out.push('<ul class="sub">');
+          depth = 2;
+        }
+        out.push(`<li>${inline(bullet[2]!)}</li>`);
+      } else {
+        closeTo(1);
+        if (depth === 0) {
+          out.push("<ul>");
+          depth = 1;
+        } else out.push("</li>");
+        out.push(`<li>${inline(bullet[2]!)}`);
+      }
     } else {
-      close();
+      closeTo(0);
       out.push(`<p>${inline(line.trim())}</p>`);
     }
   }
-  close();
+  closeTo(0);
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @page { size: A4; margin: 14mm 15mm; }
 body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.38; color: #16181d; margin: 0; }
@@ -602,6 +617,7 @@ h3 { font-size: 10.5pt; margin: 6pt 0 2pt; }
 p { margin: 2pt 0; }
 ul { margin: 2pt 0 4pt; padding-left: 14pt; }
 li { margin: 1.5pt 0; }
+ul.sub { margin: 1pt 0 2pt; padding-left: 12pt; list-style: circle; color: #2b3038; }
 a { color: #1f5f8b; text-decoration: none; }
 </style></head><body>${out.join("\n")}</body></html>`;
 }
