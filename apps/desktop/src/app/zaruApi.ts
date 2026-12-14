@@ -175,7 +175,7 @@ function demoCareer(): ZaruRendererApi["career"] {
   ];
   const candidates = [
     { key: "s#0", title: "Full-Stack Engineer (TypeScript, React, Cloudflare Workers)", org: "Brightwave", track: "work" as const, url: "https://news.ycombinator.com/", deadline: "не указан", why: "Стек совпадает напрямую: TypeScript, React, Cloudflare, Vitest, Playwright.", from: "Карьера/Сканы/2026-12-13.md" },
-    { key: "s#1", title: "Bioinformatics in RNA Program 2027", org: "Riverside Bio Institute, Riverside University", track: "research" as const, deadline: "не объявлен", why: "Онлайн, продолжение OncoTranscript.", from: "Карьера/Сканы/2026-12-13.md" }
+    { key: "s#1", title: "International Summer Research Internship in Computational Biology 2027", org: "Riverside Bio Institute, Riverside University", track: "research" as const, deadline: "20 января 2027 (приём откроется 20 декабря 2026)", why: "Онлайн, продолжение OncoTranscript: биоинформатика РНК, наставник из лаборатории, сертификат по итогам.", from: "Карьера/Сканы/2026-12-13.md" }
   ];
   const view = (detail: ApplicationDetail): ApplicationView => detail;
   const find = (id: string) => {

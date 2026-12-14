@@ -50,7 +50,16 @@ function daysLeft(day?: string): number | undefined {
 
 function DeadlineChip(props: { day?: string | undefined; raw?: string | undefined }) {
   const left = daysLeft(props.day);
-  if (left === undefined) return props.raw && !/не указан|не объявлен/i.test(props.raw) ? <span className="career-chip">до {props.raw}</span> : null;
+  if (left === undefined) {
+    if (!props.raw || /не указан|не объявлен/i.test(props.raw)) return null;
+    // «20 января 2027 (приём откроется 20 декабря 2026)»: the date on the chip, the rest on hover.
+    const short = props.raw.replace(/\s*\(.*\)\s*$/, "").trim() || props.raw;
+    return (
+      <span className="career-chip deadline" title={props.raw}>
+        до {short}
+      </span>
+    );
+  }
   const label = new Date(`${props.day}T12:00:00`).toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
   const tone = left < 0 ? "past" : left <= 7 ? "hot" : left <= 21 ? "warm" : "";
   const when = left < 0 ? "прошёл" : left === 0 ? "сегодня" : left === 1 ? "завтра" : `${left} дн.`;
